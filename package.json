@@ -17,16 +17,14 @@
   "license": "MIT",
   "author": "Sean Holbert <sdholbs@gmail.com>",
   "sideEffects": false,
-  "type": "commonjs",
+  "type": "module",
   "exports": {
     ".": {
       "source": "./src/index.ts",
-      "import": "./dist/index.mjs",
       "default": "./dist/index.js"
     },
     "./package.json": "./package.json"
   },
-  "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
@@ -48,8 +46,8 @@
     "@sanity/ui": "^2.1.11"
   },
   "devDependencies": {
-    "@sanity/pkg-utils": "^6.9.2",
-    "@sanity/plugin-kit": "^4.0.17",
+    "@sanity/pkg-utils": "^14.3.5",
+    "@sanity/plugin-kit": "^12.0.0",
     "@types/react": "^18.3.3",
     "@typescript-eslint/eslint-plugin": "^7.12.0",
     "@typescript-eslint/parser": "^7.12.0",
@@ -61,17 +59,30 @@
     "eslint-plugin-react-hooks": "^4.6.2",
     "prettier": "^3.3.1",
     "prettier-plugin-packagejson": "^2.5.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "sanity": "^3.45.0",
-    "typescript": "^5.4.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^7.0.0",
+    "typescript": "^6.0.3",
     "husky": "^8.0.0"
   },
   "peerDependencies": {
-    "react": "^18",
-    "sanity": "^3"
+    "react": "^19.2.2",
+    "sanity": "^6.27.0 || ^7.0.0"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.12"
+  },
+  "sanityPlugin": {
+    "verifyPackage": {
+      "bannedFiles": false,
+      "oxfmt": false,
+      "oxlint": false
+    }
+  },
+  "publishConfig": {
+    "exports": {
+      ".": "./dist/index.js",
+      "./package.json": "./package.json"
+    }
   }
 }
